@@ -1,0 +1,72 @@
+name: APK bauen
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Tests
+        run: npm test
+
+      - name: Web-App bauen
+        run: npm run build
+
+      - name: Capacitor synchronisieren
+        run: npx cap sync android
+
+      - name: Debug-APK bauen
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: APK umbenennen
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk "out/social-sim-${GITHUB_RUN_NUMBER}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/social-sim.apk
+
+      - name: APK als Artefakt hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: social-sim-apk-${{ github.run_number }}
+          path: out/social-sim-${{ github.run_number }}.apk
+          retention-days: 30
+
+      - name: Download-Seite aktualisieren (nur Hauptzweig)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete neueste-apk --yes --cleanup-tag || true
+          gh release create neueste-apk out/social-sim.apk \
+            --title "social sim – neueste APK (Build ${GITHUB_RUN_NUMBER})" \
+            --notes "Automatisch gebaut aus Commit ${GITHUB_SHA::7}. Debug-signiert, zum direkten Installieren auf Android. Neue Versionen lassen sich über die alte installieren, der Spielstand bleibt erhalten." \
+            --prerelease --target "${GITHUB_SHA}"
