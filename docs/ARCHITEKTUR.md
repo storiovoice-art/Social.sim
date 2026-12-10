@@ -36,7 +36,7 @@ src/
     content/       Text-Generator, Bild-Manifest/Platzhalter
     world/         Weltgenerator, Bot-Verhalten, Modul „welt“ (Weltereignisse)
     avatar/        Avatar-Renderer (SVG-Text)
-  apps/          Eine Mappe pro App: core.ts (Kernmodul) + ui/ (Screens)
+  apps/          Eine Mappe pro App: core.ts (Kernmodul) + ui.tsx (Screens)
     registry.ts    Liste der Kernmodule (hier neue Apps anhängen)
   ui/            Darstellung (Preact): Shell (Homescreen, Navigation, Benachrichtigungen), Bausteine, Plattform
 public/assets/images/  Bild-Manifest und (später) echte Bilddateien
@@ -59,7 +59,7 @@ docs/            Vision, Roadmap, Architektur
 
 ## 4. Modulsystem
 
-Jede App = **Kernmodul** (`apps/<id>/core.ts`, `CoreModule`) + **UI-Modul** (`apps/<id>/ui`, `AppUi`) + **Metadaten** (`config/apps.ts`: ID, Name, Icon, Farben, Etappe, Platz). Das UI-Modul kennt den Kern, der Kern nie die UI.
+Jede App = **Kernmodul** (`apps/<id>/core.ts`, `CoreModule`) + **UI-Modul** (`apps/<id>/ui.tsx`, `AppUi`) + **Metadaten** (`config/apps.ts`: ID, Name, Icon, Farben, Etappe, Platz). Das UI-Modul kennt den Kern, der Kern nie die UI.
 
 `CoreModule` (siehe `core/module.ts`):
 
@@ -78,7 +78,7 @@ Jede App = **Kernmodul** (`apps/<id>/core.ts`, `CoreModule`) + **UI-Modul** (`ap
 | `grammar` | Textvorlagen |
 | `badge(state)` | Zahl am App-Icon |
 
-**Neue App in späterer Etappe:** `apps/<id>/core.ts` + `apps/<id>/ui/` anlegen, Kernmodul in `apps/registry.ts` anhängen, UI in `ui/appRegistry.ts` eintragen. Der Platzhalter verschwindet automatisch, sobald ein UI-Modul existiert. Kein Kernumbau nötig.
+**Neue App in späterer Etappe:** `apps/<id>/core.ts` + `apps/<id>/ui.tsx` anlegen, Kernmodul in `apps/registry.ts` anhängen, UI in `ui/appRegistry.ts` eintragen. Der Platzhalter verschwindet automatisch, sobald ein UI-Modul existiert. Kein Kernumbau nötig.
 
 ## 5. Speichern
 
@@ -113,3 +113,28 @@ Jede App = **Kernmodul** (`apps/<id>/core.ts`, `CoreModule`) + **UI-Modul** (`ap
 ## 9. Einstellungen
 
 `state.settings` (Teil des Spielstands). Faktoren werden in jedem Tick über `effectiveFactors()` neu gelesen ⇒ jeder Regler wirkt sofort und unabhängig. Presets setzen nur Geld und Bot-Verhalten.
+
+## 10. Darstellung (UI-Schicht)
+
+- `ui/host.ts` (`GameHost`): lädt/legt das Spiel an, treibt die Schleife (`TimeDriver`, höchstens `GAME.maxTicksPerFrame` Ticks je Frame), Autosave, Nachholen in Blöcken (`CATCH_UP_CHUNK_TICKS`, mit Fortschrittsanzeige und Zusammenfassung), Export/Import, Zurücksetzen.
+- `ui/hooks.ts`: `useGame()` liefert Zustand + Simulation. Änderungen werden höchstens einmal pro Frame gemeldet; Apps im Hintergrund zeichnen nicht neu (`ActiveContext`).
+- `ui/nav.ts`: Navigation als kleiner Store. Jede geöffnete App behält ihren Screen-Stapel (App-Wechsler, Zurück, Home). Deep-Links `{app, route, params}` öffnen einen Screen direkt (Benachrichtigungen, Buchung → Mail).
+- Shell (`ui/shell/`): Statusleiste, Homescreen (Seiten, Dock, Widgets, Badges), Banner und Benachrichtigungszentrum, App-Fenster mit Animation, Wechsler, Navigationsleiste mit Wischgeste.
+- Bausteine (`ui/components/`): Header, Zeilen, Regler, Sheet, Dialog, Textfeld, `VirtualList` (zeichnet nur sichtbare Zeilen; Umsätze und Mails).
+- Farbwelt: jede App setzt `--app`/`--app2` aus `config/apps.ts`; Hell/Dunkel über `data-theme`.
+- Startablauf (`ui/onboarding/`): erzeugt die Welt zum gewählten Seed vorab, damit die Mailadresse gegen alle Bots und Firmen geprüft werden kann (`core/mailAddress.ts`), und legt dann mit demselben Seed das Spiel an.
+
+## 11. Bank und Postfach (Etappe 1)
+
+- **Kronbank**: Übersicht, Umsätze (Suche, Filter nach Zeitraum, Richtung, Kategorie, Betrag; nach Tagen gruppiert), Detail mit Quelle, Überweisung an Kontakte (mit Prüfschritt, optional als Dauerauftrag), Sparfächer, Bargeld, Abos/Daueraufträge. Der Bankname ist eine Einstellung (`settings.bankName`).
+- **Postfach**: Ordner Eingang/Gesendet/Papierkorb (nach `LIMITS.mailTrashDays` endgültig gelöscht), Antworten (Vorschläge passend zum Ton der Mail oder frei), Aktionsmails. Aktionen laufen über `ctx.runEffect` und wirken genau einmal (`actionDone`); doppelte Gutschriften verhindert zusätzlich die Ledger-Quelle.
+
+## 12. Leistung
+
+Gemessen mit `npm run perf` (Node, Entwicklungsrechner): neues Spiel ≈ 15 ms, 2 Tage nachholen ≈ 12 ms, ein Spieljahr ≈ 0,6 s, Spielstand nach einem Jahr ≈ 0,9 MB (Weltereignisse und Mails sind begrenzt, Buchungen werden archiviert). Das JS-Paket ist ≈ 185 kB (≈ 65 kB gzip).
+
+## 13. Build und Verteilung
+
+- `npm run build` (Typprüfung + Vite) → `dist/`; `npx cap sync android` kopiert es in das Android-Projekt.
+- GitHub Actions (`.github/workflows/android.yml`): bei jedem Push Tests, Build und `assembleDebug`. Die APK ist mit dem eingecheckten Debug-Schlüssel (`android/app/debug.keystore`) signiert, damit Updates sich über ältere Versionen installieren lassen. Sie liegt als Artefakt am Lauf und für `main` zusätzlich im Release „neueste-apk“.
+- App-Icons und Startbild erzeugt `scripts/generate-icons.mjs` (eigene Vektorgrafik).
