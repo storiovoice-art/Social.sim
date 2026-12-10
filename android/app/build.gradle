@@ -1,5 +1,7 @@
 apply plugin: 'com.android.application'
 
+def ciRunNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+
 android {
     namespace "de.taschenwelt.socialsim"
     compileSdk rootProject.ext.compileSdkVersion
@@ -8,8 +10,8 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Versionsnummer steigt mit jedem CI-Lauf, damit Updates über alte Installationen gehen
-        versionCode (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
-        versionName "0.1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+        versionCode ciRunNumber
+        versionName "0.1.${ciRunNumber}"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
