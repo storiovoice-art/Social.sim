@@ -16,6 +16,8 @@ import type { KV } from './kv';
 import { migrateState, type Migration, MIGRATIONS } from './migrations';
 
 const MAGIC = 'SSIM';
+/** Trenner zwischen Spielstand und Bildern in einer Exportdatei */
+export const BUNDLE_MARK = '\n#SSIM-BILDER#\n';
 export const KEYS = {
   slotA: 'save:A',
   slotB: 'save:B',
@@ -134,6 +136,29 @@ export class SaveManager {
   // ---- Export / Import
   exportText(state: GameState): string {
     return encodeSave(state, this.seq);
+  }
+
+  /** Export samt eigener Bilder (ab Etappe 2). Ohne Bilder identisch mit exportText. */
+  exportBundle(state: GameState, images: Record<string, string>): string {
+    const text = encodeSave(state, this.seq);
+    if (Object.keys(images).length === 0) return text;
+    return text + BUNDLE_MARK + JSON.stringify(images);
+  }
+
+  /** Import mit Bildern; ältere Exporte ohne Bilder funktionieren weiter */
+  parseImportBundle(text: string): { state: GameState; images: Record<string, string> } {
+    const t = text.replace(/^\uFEFF/, '');
+    const at = t.indexOf(BUNDLE_MARK);
+    const saveText = at >= 0 ? t.slice(0, at) : t;
+    let images: Record<string, string> = {};
+    if (at >= 0) {
+      try {
+        images = JSON.parse(t.slice(at + BUNDLE_MARK.length));
+      } catch {
+        throw new Error('Die Bilder im Spielstand sind beschädigt.');
+      }
+    }
+    return { state: this.parseImport(saveText), images };
   }
 
   /** Prüft und migriert eine importierte Datei. Wirft bei ungültigem Inhalt. */

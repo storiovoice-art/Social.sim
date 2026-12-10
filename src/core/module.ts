@@ -5,6 +5,7 @@
  * liegt getrennt in src/apps/<id>/ui und kennt den Kern, nicht umgekehrt.
  */
 import type { Grammar } from './content/textgen';
+import type { ReachInfo } from './reach';
 import type { Ctx } from './sim';
 import type { Bot, GameState } from './types';
 
@@ -61,6 +62,10 @@ export interface CoreModule<D = any> {
   grammar?: Grammar;
   /** Zahl für das Badge am App-Icon */
   badge?(state: GameState): number;
+  /** IDs der verwendeten Dateien im Bildspeicher (core/persistence/imageStore.ts) */
+  blobs?(state: GameState): string[];
+  /** Beitrag zum Reichweiten-Dienst (core/reach.ts) */
+  reach?(state: GameState, subject: string): ReachInfo | null;
 }
 
 export function moduleData<D>(state: GameState, id: string): D {

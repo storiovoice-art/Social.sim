@@ -229,6 +229,12 @@ export interface Notification {
   read: boolean;
   /** Während des Nachholens entstanden (kein Banner) */
   quiet: boolean;
+  /** Art innerhalb der App (einzeln abschaltbar, z. B. „like“) */
+  kind?: string;
+  /** Gruppierungsschlüssel: gleichartige ungelesene Benachrichtigungen werden zusammengefasst */
+  group?: string;
+  /** Anzahl zusammengefasster Ereignisse */
+  count?: number;
 }
 
 export interface Job {

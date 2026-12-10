@@ -289,7 +289,7 @@ function Spielstand() {
             await host.saveNow();
             const name = `social-sim-${state.player.name.split(' ')[0].toLowerCase() || 'spiel'}-${new Date().toISOString().slice(0, 10)}.ssim`;
             try {
-              toast(await exportFile(name, host.exportText()));
+              toast(await exportFile(name, await host.exportText()));
             } catch (e) {
               toast('Export fehlgeschlagen: ' + (e as Error).message);
             }

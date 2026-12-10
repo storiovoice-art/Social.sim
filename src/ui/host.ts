@@ -10,6 +10,7 @@ import { CATCH_UP_CHUNK_TICKS, CATCH_UP_SILENT_BELOW_MINUTES } from '../config/t
 import { TimeDriver, catchUpMinutes } from '../core/clock';
 import { createNewGame, type NewGameOptions } from '../core/newGame';
 import { SaveManager } from '../core/persistence/saveManager';
+import { ImageStore, usedBlobs } from '../core/persistence/imageStore';
 import type { Registry } from '../core/sim';
 import { Simulation } from '../core/sim';
 import type { GameState, Notification } from '../core/types';
@@ -34,6 +35,7 @@ export class GameHost {
   readonly registry: Registry = createRegistry();
   readonly kv = new IdbKV();
   readonly saves = new SaveManager(this.kv, this.registry);
+  readonly images = new ImageStore(this.kv);
   sim: Simulation | null = null;
   /** Fortschritt des Nachholens (null = läuft nicht) */
   catchUp: CatchUpProgress | null = null;
@@ -98,6 +100,7 @@ export class GameHost {
     if (!loaded) return 'neu';
     if (loaded.recovered) this.loadWarning = 'Der letzte Speichervorgang war unvollständig. Der vorherige Spielstand wurde wiederhergestellt.';
     this.attach(new Simulation(loaded.state, this.registry));
+    this.pruneImages().catch(() => {});
     const missed = Date.now() - loaded.state.meta.lastReal;
     await this.runCatchUp(missed);
     this.startLoop();
@@ -223,18 +226,35 @@ export class GameHost {
     }
   }
 
-  exportText(): string {
+  async exportText(): Promise<string> {
     if (!this.sim) throw new Error('Kein Spielstand');
     this.sim.state.meta.lastReal = Date.now();
-    return this.saves.exportText(this.sim.state);
+    const images = await this.images.collect(usedBlobs(this.sim.state, this.registry));
+    return this.saves.exportBundle(this.sim.state, images);
   }
 
   async importText(text: string): Promise<void> {
-    const state = this.saves.parseImport(text);
+    const { state, images } = this.saves.parseImportBundle(text);
     if (this.sim) await this.saves.save(this.sim.state); // aktuellen Stand im anderen Slot behalten
+    for (const [id, data] of Object.entries(images)) await this.images.put(id, data);
     this.attach(new Simulation(state, this.registry));
     await this.saveNow();
+    await this.images.prune(usedBlobs(state, this.registry));
     this.startLoop();
+  }
+
+  // ------------------------------------------------------------ Bildspeicher
+  storeImage(id: string, dataUrl: string): Promise<void> {
+    return this.images.put(id, dataUrl);
+  }
+
+  loadImage(id: string): Promise<string | undefined> {
+    return this.images.get(id);
+  }
+
+  /** Nicht mehr verwendete eigene Bilder löschen */
+  async pruneImages(): Promise<void> {
+    if (this.sim) await this.images.prune(usedBlobs(this.sim.state, this.registry));
   }
 
   async resetGame(): Promise<void> {

@@ -98,9 +98,27 @@ export class Ctx {
     return res;
   }
 
-  notify(n: { app: string; title: string; body: string; link?: DeepLink }): Notification | null {
+  /**
+   * Benachrichtigung. `kind` erlaubt das Abschalten einzelner Arten
+   * (Einstellung „<app>:<kind>“). `group` fasst gleichartige, ungelesene
+   * Benachrichtigungen zusammen (z. B. „23 Personen gefällt dein Beitrag“):
+   * dann wird die vorhandene aktualisiert statt eine neue angelegt.
+   */
+  notify(n: { app: string; title: string; body: string; link?: DeepLink; kind?: string; group?: string }): Notification | null {
     const st = this.state;
     if (st.settings.notifications[n.app] === false) return null;
+    if (n.kind && st.settings.notifications[`${n.app}:${n.kind}`] === false) return null;
+    if (n.group) {
+      const i = st.notifications.findIndex((x) => x.group === n.group && !x.read);
+      if (i >= 0) {
+        const old = st.notifications[i];
+        st.notifications.splice(i, 1);
+        const upd: Notification = { ...old, ...n, time: this.now, count: (old.count ?? 1) + 1, quiet: this.catchingUp };
+        st.notifications.unshift(upd);
+        this.emit('benachrichtigung', { id: upd.id, update: true });
+        return upd;
+      }
+    }
     const note: Notification = { id: this.nextId('n'), time: this.now, read: false, quiet: this.catchingUp, ...n };
     st.notifications.unshift(note);
     if (st.notifications.length > LIMITS.notifications) st.notifications.length = LIMITS.notifications;
