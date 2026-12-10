@@ -1,0 +1,33 @@
+{
+  "name": "social-sim",
+  "private": true,
+  "version": "0.1.0",
+  "description": "social sim – ein Offline-Handy-Lebenssimulator",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "perf": "vitest run tests/perf.test.ts",
+    "cap:sync": "npm run build && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "~7.6.11",
+    "@capacitor/app": "~7.1.2",
+    "@capacitor/core": "~7.6.11",
+    "@capacitor/filesystem": "~7.1.9",
+    "@capacitor/haptics": "~7.0.5",
+    "@capacitor/share": "~7.0.4",
+    "preact": "~10.29.8"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "~7.6.11",
+    "@preact/preset-vite": "~2.10.2",
+    "fake-indexeddb": "^6.0.0",
+    "typescript": "~5.9.3",
+    "vite": "~6.4.6",
+    "vitest": "~3.2.7"
+  }
+}
