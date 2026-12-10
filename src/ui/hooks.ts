@@ -19,7 +19,8 @@ export function useGame(): { state: GameState; sim: Simulation } {
   const activeRef = useRef(active);
   activeRef.current = active;
   useEffect(() => host.subscribe(() => activeRef.current && force(0)), []);
-  const sim = host.sim;
+  // Nach dem Zurücksetzen können ausgeblendete Screens noch einmal zeichnen, bevor der Startablauf sie ersetzt
+  const sim = host.sim ?? host.lastSim;
   if (!sim) throw new Error('Kein Spiel geladen');
   return { state: sim.state, sim };
 }

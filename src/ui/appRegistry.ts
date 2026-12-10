@@ -5,6 +5,8 @@
  */
 import type { ComponentType } from 'preact';
 import { einstellungenUi } from '../apps/einstellungen/ui';
+import { kronbankUi } from '../apps/kronbank/ui';
+import { postfachUi } from '../apps/postfach/ui';
 import { registerRoot, type Route } from './nav';
 
 export interface ScreenProps {
@@ -20,7 +22,7 @@ export interface AppUi {
 
 export const APP_UIS: Record<string, AppUi> = {};
 
-for (const ui of [einstellungenUi]) {
+for (const ui of [kronbankUi, postfachUi, einstellungenUi]) {
   APP_UIS[ui.id] = ui;
   registerRoot(ui.id, ui.root);
 }

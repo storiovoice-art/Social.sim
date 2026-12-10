@@ -133,7 +133,9 @@ export function createNewGame(registry: Registry, opts: NewGameOptions): Simulat
 }
 
 /** Ist eine Mailadresse schon vergeben (Bots, Firmen, System)? */
-export function isEmailTaken(state: Pick<GameState, 'world'>, address: string, reserved: string[] = []): boolean {
+export type MailWorld = { world: { bots: { email: string }[]; companies: { email: string }[] } };
+
+export function isEmailTaken(state: MailWorld, address: string, reserved: string[] = []): boolean {
   const a = address.trim().toLowerCase();
   return state.world.bots.some((b) => b.email === a) || state.world.companies.some((c) => c.email === a) || reserved.includes(a);
 }

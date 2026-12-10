@@ -39,6 +39,10 @@ export class GameHost {
   catchUp: CatchUpProgress | null = null;
   lastSummary: CatchUpSummary | null = null;
   loadWarning: string | null = null;
+  /** Zählt Zurücksetzungen (frischer Startablauf) */
+  resetCount = 0;
+  /** Zuletzt geladenes Spiel (nur zum Ausblenden alter Screens nach dem Zurücksetzen) */
+  lastSim: Simulation | null = null;
 
   private driver = new TimeDriver();
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -109,6 +113,7 @@ export class GameHost {
   private attach(sim: Simulation) {
     this.unsubSim.forEach((u) => u());
     this.sim = sim;
+    this.lastSim = sim;
     this.applyFeedbackSettings();
     this.unsubSim = [
       sim.subscribe(this.emitChange),
@@ -238,6 +243,8 @@ export class GameHost {
     this.unsubSim = [];
     this.sim = null;
     await this.saves.reset();
+    this.loadWarning = null;
+    this.resetCount++;
     this.emitChange();
   }
 }
