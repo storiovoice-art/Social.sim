@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "hinweis": "Echte Bilder in den Kategorie-Ordner legen und bei 'file' den Pfad relativ zu assets/images eintragen. Ohne Datei erzeugt das Spiel einen Platzhalter aus der ID. 'hue' (0-360) steuert nur die Farbe des Platzhalters.",
+  "categories": {
+    "hintergrund": "Homescreen-Hintergründe (Hochformat, ca. 1080×2160)",
+    "firma": "Firmenlogos (quadratisch, ca. 256×256). IDs: firma/<Firmen-ID>",
+    "beitrag": "Bilder für Beiträge in Funkel (ab Etappe 2)",
+    "ereignis": "Bilder zu Weltereignissen (ab Etappe 2)"
+  },
+  "images": [
+    {
+      "id": "hintergrund/abendrot",
+      "category": "hintergrund",
+      "tags": [
+        "warm",
+        "abend"
+      ],
+      "file": null,
+      "hue": 12
+    },
+    {
+      "id": "hintergrund/tiefsee",
+      "category": "hintergrund",
+      "tags": [
+        "kalt",
+        "wasser"
+      ],
+      "file": null,
+      "hue": 195
+    },
+    {
+      "id": "hintergrund/morgentau",
+      "category": "hintergrund",
+      "tags": [
+        "hell",
+        "natur"
+      ],
+      "file": null,
+      "hue": 168
+    },
+    {
+      "id": "hintergrund/nachtlicht",
+      "category": "hintergrund",
+      "tags": [
+        "dunkel",
+        "stadt"
+      ],
+      "file": null,
+      "hue": 238
+    },
+    {
+      "id": "beitrag/kaffee",
+      "category": "beitrag",
+      "tags": [
+        "kaffee",
+        "alltag"
+      ],
+      "file": null
+    },
+    {
+      "id": "beitrag/wanderweg",
+      "category": "beitrag",
+      "tags": [
+        "wandern",
+        "natur"
+      ],
+      "file": null
+    },
+    {
+      "id": "beitrag/konzert",
+      "category": "beitrag",
+      "tags": [
+        "musik",
+        "abend"
+      ],
+      "file": null
+    },
+    {
+      "id": "ereignis/fest",
+      "category": "ereignis",
+      "tags": [
+        "veranstaltung"
+      ],
+      "file": null
+    }
+  ]
+}
