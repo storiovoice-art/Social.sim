@@ -59,6 +59,16 @@ const P: Record<string, string> = {
   robot: 'M6 8h12v10H6zM12 4v4M9 12.5v.5M15 12.5v.5M9.5 15.5h5M4 12v3M20 12v3',
   save: 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6',
   lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
+  comment: 'M5 5h14v10H10l-4 4v-4H5z',
+  share: 'M12 15V4M8 8l4-4 4 4M5 13v6h14v-6',
+  image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 8.5v.5',
+  list: 'M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5',
+  hash: 'M9 4L7 20M17 4l-2 16M4 9h16M3.5 15h16',
+  quote: 'M6 17c-1-3 0-7 4-9M14 17c-1-3 0-7 4-9',
+  trend: 'M4 17l6-6 4 4 6-7M15 8h5v5',
+  userPlus: 'M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM3 20c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6',
+  text: 'M5 6h14M5 11h14M5 16h9',
+  at: 'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zm0 0v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5',
 };
 
 export function Icon({ name, size = 22, stroke = 1.8, class: cls, style }: { name: string; size?: number; stroke?: number; class?: string; style?: JSX.CSSProperties }) {

@@ -213,6 +213,13 @@ export interface WorldEvent {
   data?: Record<string, unknown>;
 }
 
+/** Vorschaukarte auf Inhalte einer App (z. B. Funkel-Beitrag in einer Mail) */
+export interface EmbedRef {
+  app: string;
+  type: string;
+  id: string;
+}
+
 export interface DeepLink {
   app: string;
   route: string;

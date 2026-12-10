@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { imageUrl } from '../../core/content/images';
 import { dayLabel, dayIndex, formatClock, formatDateTime, shortStamp } from '../../core/time';
-import type { GameState } from '../../core/types';
+import type { EmbedRef, GameState } from '../../core/types';
+import { APP_UIS } from '../../ui/appRegistry';
 import type { AppUi, ScreenProps } from '../../ui/appRegistry';
 import { Avatar, Button, Confirm, Empty, Header, IconButton, Img, Sheet, TextField, VirtualList } from '../../ui/components/ui';
 import { toast, useGame } from '../../ui/hooks';
@@ -145,6 +146,12 @@ function Liste({ route }: ScreenProps) {
   );
 }
 
+/** Eingebetteter Inhalt einer anderen App (z. B. geteilter Funkel-Beitrag) */
+function MailEmbed({ embed }: { embed: EmbedRef }) {
+  const E = APP_UIS[embed.app]?.embed;
+  return E ? <div class="pf-embed"><E embed={embed} /></div> : null;
+}
+
 // ------------------------------------------------------------------ Lesen
 function Lesen({ route }: ScreenProps) {
   const { state, sim } = useGame();
@@ -206,6 +213,7 @@ function Lesen({ route }: ScreenProps) {
           <div class="muted small">{dayIndex(m.time) === dayIndex(state.now) ? formatClock(m.time) : formatDateTime(m.time)}</div>
         </div>
         <div class="pf-body">{m.body}</div>
+        {m.embed && <MailEmbed embed={m.embed} />}
         {m.actions && m.actions.length > 0 && (
           <div class="pf-actions">
             {m.actionDone ? (

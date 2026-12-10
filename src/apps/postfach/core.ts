@@ -17,7 +17,7 @@ import type { CoreModule } from '../../core/module';
 import { PLAYER_GIRO } from '../../core/newGame';
 import type { Ctx } from '../../core/sim';
 import { MIN_PER_DAY, formatDate } from '../../core/time';
-import type { Bot, Cents, GameTime, RelationKind } from '../../core/types';
+import type { Bot, Cents, EmbedRef, GameTime, RelationKind } from '../../core/types';
 import { isContact } from '../../core/world/bots';
 import { botVars } from '../../core/world/worldModule';
 import { botName } from '../../core/world/worldgen';
@@ -60,6 +60,8 @@ export interface Mail {
   actionDone?: { actionId: string; at: GameTime; message: string };
   quickReplies?: string[];
   answered?: boolean;
+  /** Vorschaukarte (z. B. geteilter Funkel-Beitrag) */
+  embed?: EmbedRef;
 }
 
 export interface MailData {
@@ -376,6 +378,26 @@ export const mailModule: CoreModule<MailData> = {
       }
       ctx.emit('mail.gesendet', { id, to: orig.fromAddress, botId: orig.botId ?? null });
       return { ok: true, message: 'Antwort gesendet.', id };
+    },
+    /** Neue Mail an einen Kontakt (z. B. „Per E-Mail senden“ aus Funkel) */
+    senden(ctx, p: { botId: string; subject: string; body: string; embed?: EmbedRef }): MailResult {
+      const bot = ctx.bot(p.botId);
+      const subject = String(p.subject ?? '').trim().slice(0, 120);
+      const body = String(p.body ?? '').trim().slice(0, 4000);
+      if (!bot) return { ok: false, message: 'Empfänger nicht gefunden.' };
+      if (!subject && !body && !p.embed) return { ok: false, message: 'Die Mail ist leer.' };
+      const id = ctx.nextId('m');
+      data(ctx).mails.push({
+        id, folder: 'gesendet', kind: 'gesendet', fromName: ctx.state.player.name, fromAddress: ctx.state.player.email,
+        toAddress: bot.email, botId: bot.id, subject: subject || '(ohne Betreff)', body, time: ctx.now, read: true, threadId: id,
+        ...(p.embed ? { embed: { app: p.embed.app, type: p.embed.type, id: p.embed.id } } : {}),
+      });
+      bot.memory.lastContact = ctx.now;
+      ctx.remember(bot.id, 'mail', `Mail vom Spieler: ${subject}`, 1);
+      const rng = ctx.rng('mail.antwortzeit');
+      if (rng.chance(0.6)) ctx.schedule(ctx.now + rng.int(BOTS.replyDelayMin, BOTS.replyDelayMax), 'postfach.botAntwort', { botId: bot.id, mailId: id });
+      ctx.emit('mail.gesendet', { id, to: bot.email, botId: bot.id });
+      return { ok: true, message: `Mail an ${botName(bot)} gesendet.`, id };
     },
     aktion(ctx, p: { id: string; actionId: string }): MailResult {
       const m = findMail(ctx, p.id);
