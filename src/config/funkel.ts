@@ -156,6 +156,28 @@ export const FUNKEL = {
     /** Budget einer Firmen-Anzeige (Cent) */
     budgetMin: 20_000,
     budgetMax: 400_000,
+    /** Wie oft neue Anzeigen geprüft werden (Spielminuten) */
+    checkEvery: 60,
+    /** Zielgruppen je Branche (Interessen und Motive) */
+    industryTargets: {
+      steuer: ['finanzen', 'arbeit'],
+      gastro: ['kochen', 'essen', 'kaffee'],
+      hotel: ['reisen', 'wandern'],
+      beratung: ['finanzen', 'arbeit', 'technik'],
+      it: ['technik', 'gaming'],
+      handel: ['mode', 'kochen', 'alltag'],
+      medien: ['film', 'musik', 'buecher'],
+      telekom: ['technik', 'gaming'],
+      mode: ['mode', 'selfie'],
+      energie: ['technik', 'garten'],
+    } as Record<string, string[]>,
+    /** Motiv des Werbebilds je Branche */
+    industryMotif: {
+      steuer: 'arbeit', gastro: 'essen', hotel: 'reisen', beratung: 'arbeit', it: 'technik',
+      handel: 'alltag', medien: 'kunst', telekom: 'technik', mode: 'mode', energie: 'stadt',
+    } as Record<string, string>,
+    /** Beendete Anzeigen werden nach so vielen Spieltagen entfernt */
+    keepEndedDays: 3,
   },
   pro: {
     name: 'Funkel Pro',
@@ -178,6 +200,19 @@ export const FUNKEL = {
     amountMax: 5_000,
     /** Gleichzeitig laufende Aufrufe von Bots */
     botCampaigns: 3,
+    /** Laufzeit und Ziel von Bot-Aufrufen (Ziel vor Einkommensfaktor) */
+    botCampaignDaysMin: 4,
+    botCampaignDaysMax: 14,
+    botGoalMin: 20_000,
+    botGoalMax: 250_000,
+    /** Bot-Spenden pro Spieltag für einen Bot-Aufruf bei „Normal“ */
+    botToBotPerDay: 2,
+    /** Gleichzeitig laufende Aufrufe je Spielerkonto */
+    maxActivePerAccount: 1,
+    /** So viele Bots gratulieren, wenn ein Ziel erreicht ist */
+    congrats: 3,
+    /** Beendete Aufrufe von Bots werden nach so vielen Spieltagen entfernt */
+    keepEndedBotDays: 7,
   },
 
   // ------------------------------------------------------------ Speicher und Leistung

@@ -12,7 +12,7 @@ import { ActivityTab } from './activity';
 import { AccountPic, APP, EmbedView, go, run, useFunkel } from './common';
 import { ComposeScreen } from './compose';
 import { DiscoverTab, HashtagScreen } from './discover';
-import { DonationScreen } from './donations';
+import { DonationScreen, NewDonationScreen, ProScreen } from './donations';
 import { FeedTab } from './feed';
 import { PostScreen } from './post';
 import { AccountsScreen, EditProfileScreen, FollowListScreen, ProfileView, ProfileScreen, RequestsScreen } from './profile';
@@ -176,6 +176,8 @@ export const funkelUi: AppUi = {
     profilBearbeiten: EditProfileScreen,
     konten: AccountsScreen,
     spende: withAccount(DonationScreen),
+    spendeNeu: NewDonationScreen,
+    pro: ProScreen,
     aktivitaet: withAccount(AktivitaetLink),
   },
   embed: EmbedView,

@@ -259,6 +259,7 @@ export function AccountsScreen() {
         {mine.length < FUNKEL.maxPlayerAccounts && (
           <Button full kind="sekundaer" icon="plus" onClick={() => setCreating(true)}>Zweitkonto anlegen</Button>
         )}
+        <Button full kind="sekundaer" icon="star" onClick={() => nav.push(APP, 'pro')}>{FUNKEL.pro.name}</Button>
         <p class="fk-hint">Jedes Konto hat eigene Follower, einen eigenen Feed und eigene Beiträge. Höchstens {FUNKEL.maxPlayerAccounts} Konten.</p>
       </div>
       <Sheet open={creating} onClose={() => setCreating(false)} title="Zweitkonto anlegen">

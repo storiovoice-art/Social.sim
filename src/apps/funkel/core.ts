@@ -29,7 +29,7 @@ import { addActivity } from './activity';
 import { postCommands, postJobs } from './posts';
 import { botOn, botTick, botJobs, botOnDay, seedPosts } from './bots';
 import { checkMilestones, fameOnDay, playerReach, reachFor } from './fame';
-import { moneyCommands, moneyJobs, moneyOnDay, moneyOn, moneyTick, proActive } from './money';
+import { ensureOperator, moneyCommands, moneyJobs, moneyOnDay, moneyOn, moneyTick, proActive, seedAds, seedDonations } from './money';
 import { archivePosts, trendOn, trendTick } from './trends';
 import type { FAccount, FunkelData } from './types';
 
@@ -160,6 +160,9 @@ export const funkelModule: CoreModule<FunkelData> = {
     const d = emptyFunkel();
     seedAccounts(d, ctx.state.world, ctx.now);
     seedPosts(ctx, d);
+    ensureOperator(ctx);
+    seedAds(ctx, d);
+    seedDonations(ctx, d);
     return d;
   },
 

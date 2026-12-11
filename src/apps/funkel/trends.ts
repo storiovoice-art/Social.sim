@@ -140,7 +140,8 @@ export function archivePosts(ctx: Ctx): void {
   for (const p of d.posts) if (isPlayerAccount(d, p.author) && p.ref) keepRefs.add(p.ref);
   for (const a of d.activity) if (a.post) keepRefs.add(a.post);
   const activeAds = new Set(d.ads.filter((a) => a.end > ctx.now).map((a) => a.post));
-  const removable = (p: (typeof d.posts)[number]) => !isPlayerAccount(d, p.author) && !p.donation && !activeAds.has(p.id) && !keepRefs.has(p.id);
+  const liveDonations = new Set(d.donations.map((x) => x.id));
+  const removable = (p: (typeof d.posts)[number]) => !isPlayerAccount(d, p.author) && !(p.donation && liveDonations.has(p.donation)) && !activeAds.has(p.id) && !keepRefs.has(p.id);
   let over = d.posts.length - FUNKEL.maxPosts;
   const keep: typeof d.posts = [];
   for (const p of d.posts) {

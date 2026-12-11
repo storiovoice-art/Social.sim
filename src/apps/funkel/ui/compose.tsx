@@ -6,12 +6,13 @@ import { Button, Header, Img } from '../../../ui/components/ui';
 import { host } from '../../../ui/host';
 import { toast } from '../../../ui/hooks';
 import { Icon } from '../../../ui/icons';
+import { nav } from '../../../ui/nav';
 import { tap } from '../../../ui/platform/device';
 import { motifProvider } from '../motifs';
 import { postById } from '../posts';
 import type { PostKind } from '../types';
 import { pickImageFile, prepareImage } from './imagePick';
-import { AccountPic, go, MiniPost, run, useFunkel } from './common';
+import { AccountPic, APP, go, MiniPost, run, useFunkel } from './common';
 
 type Kind = Extract<PostKind, 'bild' | 'kurz' | 'lang' | 'zitat' | 'antwort'>;
 
@@ -132,6 +133,9 @@ export function ComposeScreen({ route }: ScreenProps) {
                 <Icon name={k.icon} size={18} /> {k.label}
               </button>
             ))}
+            <button onClick={() => { tap(); nav.pop(APP); nav.push(APP, 'spendeNeu'); }}>
+              <Icon name="gift" size={18} /> Spende
+            </button>
           </div>
         )}
         {kind === 'bild' && (
