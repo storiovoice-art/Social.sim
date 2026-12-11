@@ -12,15 +12,15 @@ Status: ✅ fertig · 🔜 nächste Etappe · ⏳ geplant
 - Voll: Einstellungen, Kronbank (Bank), Postfach (E-Mail mit Aktionsmails), Startablauf mit Avatar-Editor.
 - Welt: 150 Bots mit Gedächtnis, fiktive Firmen, Bot-Aktionen (Mail, Überweisung, Weltereignis).
 
-## Etappe 2 – Social Media („Funkel“) 🔜
-- Modul `funkel`: Profile (Spieler, Bots, Firmen) mit Avatar, Bio, Interessen; Anmeldung mit der Postfach-Adresse.
-- Feed aus Weltereignissen und Bot-Beiträgen (kurz, lang, Bild); Folgen, Liken, Kommentieren, Antworten der Bots untereinander, Teilen.
-- Bot-Typen (Fans, Kritiker, stille Follower) als neue Bot-Aktionen; Bekanntheit des Spielers wächst oder bleibt privat.
-- Rückblick nach Abwesenheit („Was ist passiert“) aus dem Weltereignis-Log.
-- Gekennzeichnete Werbung, Pro-Abo ohne Werbung über das Abo-System, Spendenaufrufe mit Ziel über das Ledger.
-- Galerie-Grundlage zum Posten eigener (Platzhalter-)Bilder; Vorschaukarten/Embeds als gemeinsames UI-Bauteil.
+## Etappe 2 – Social Media („Funkel“) ✅
+- Modul `funkel`: Konten (Privat, Zweitkonto, Firma als Datenmodell), Anmeldung mit der Postfach-Adresse und Bestätigungsmail, eindeutige Benutzernamen, Profile mit Avatar, Bio, Beiträgen (Raster/Liste), Followern; privat/öffentlich mit Folgeanfragen; Folgen, Blockieren, Stummschalten, Kontowechsel.
+- Feed „Für dich“/„Folge ich“, Beitragsarten Bild, Kurz, Lang, Antwort, Weiterposten, Zitat; antippbare #Hashtags und @Erwähnungen, Suche, Trends; Likes, Kommentare mit Antwortbaum, Teilen (Weiterposten, Zitieren, per E-Mail); eigene Bilder aus der Galerie (verkleinert, mit Vorschaubild); Bearbeiten/Löschen; Motiv-Stichwörter als austauschbare Schnittstelle; allgemeine Embeds.
+- Bots posten nach Interessen, Tageszeit und Weltaktivität, reagieren als Fans, Kritiker, Stille oder Neugierige, antworten einander, erwähnen Geld und Mails des Spielers; Trends aus Weltereignissen; Bekanntheit wächst und schrumpft, Meilensteine; Nachholen mit „Neu seit deinem letzten Besuch“.
+- Gekennzeichnete Werbung von Firmen der Welt, „Funkel Pro“ über das Abo-System (in der Bank kündbar), Spendenaufrufe mit Ziel über das Ledger; Spenden an Aufrufe von Bots.
+- Benachrichtigungen (gruppiert, Deep-Links, je Art abschaltbar), eigene Farbwelt mit Hell/Dunkel, Funkel-Einstellungen, virtualisierte Listen und Archivierung.
+- „Per Nachricht teilen“ und „Nummer öffentlich“ als Weltereignis sind vorbereitet; die Auswirkungen folgen mit Plauder (Etappe 3).
 
-## Etappe 3 – Messenger und Telefon („Plauder“) ⏳
+## Etappe 3 – Messenger und Telefon („Plauder“) 🔜
 - Eigene fiktive Nummer, Kontakte (dieselben Bots), Einzel- und Gruppenchats mit Vorlagen-Texten.
 - Anrufe (eingehend/ausgehend) mit Annehmen, Ablehnen, Blockieren; Spam-Anrufe.
 - „Nummer öffentlich“-Zustand mit Fans, Hatern und Spam (abhängig von Bekanntheit und Bot-Verhalten).

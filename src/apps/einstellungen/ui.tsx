@@ -270,6 +270,9 @@ function Benachrichtigungen() {
           />
         ))}
       </Section>
+      <Section hint="In Funkel lässt sich jede Art (Gefällt mir, Kommentare, Follower …) einzeln abschalten.">
+        <Row lead={<AppIcon app="funkel" size={30} />} title="Funkel: Arten einzeln wählen" chevron onClick={() => nav.openLink({ app: 'funkel', route: 'einstellungen' })} />
+      </Section>
     </Screen>
   );
 }

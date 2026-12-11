@@ -122,7 +122,8 @@ export class GameHost {
       sim.subscribe(this.emitChange),
       sim.on('benachrichtigung', (e) => {
         const n = sim.state.notifications.find((x) => x.id === e.payload.id);
-        if (!n || n.quiet) return;
+        // Gruppierte Aktualisierung („23 Personen …“): nur die Zentrale ändert sich, kein zweiter Ton/Banner
+        if (!n || n.quiet || e.payload.update) return;
         chime(n.app === 'kronbank' ? 'geld' : 'nachricht');
         tap('medium');
         this.notifyListeners.forEach((fn) => fn(n));

@@ -13,6 +13,7 @@ import { AccountPic, APP, EmbedView, go, run, useFunkel } from './common';
 import { ComposeScreen } from './compose';
 import { DiscoverTab, HashtagScreen } from './discover';
 import { DonationScreen, NewDonationScreen, ProScreen } from './donations';
+import { SettingsScreen } from './settings';
 import { FeedTab } from './feed';
 import { PostScreen } from './post';
 import { AccountsScreen, EditProfileScreen, FollowListScreen, ProfileView, ProfileScreen, RequestsScreen } from './profile';
@@ -115,6 +116,7 @@ function Root() {
         {typeof title[tab] === 'string' ? <span class="fk-top-title">{title[tab]}</span> : title[tab]}
         <span class="fk-top-actions">
           {tab === 'profil' && <button class="icon-btn" aria-label="Konten wechseln" onClick={() => nav.push(APP, 'konten')}><Icon name="user" /></button>}
+          {tab === 'profil' && <button class="icon-btn" aria-label="Einstellungen" onClick={() => nav.push(APP, 'einstellungen')}><Icon name="sliders" /></button>}
         </span>
       </header>
       <div class="fk-tabbody">
@@ -178,6 +180,7 @@ export const funkelUi: AppUi = {
     spende: withAccount(DonationScreen),
     spendeNeu: NewDonationScreen,
     pro: ProScreen,
+    einstellungen: SettingsScreen,
     aktivitaet: withAccount(AktivitaetLink),
   },
   embed: EmbedView,

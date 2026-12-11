@@ -6,9 +6,9 @@ export const GAME = {
   /** Anzeigename der App */
   appName: 'social sim',
   /** App-Version (wird in Einstellungen → Info angezeigt) */
-  version: '0.1.0',
+  version: '0.2.0',
   /** Etappe laut docs/ROADMAP.md */
-  etappe: 1,
+  etappe: 2,
   /** Versionsnummer des Speicherformats. Bei Änderung eine Migration in core/persistence/migrations.ts ergänzen. */
   saveVersion: 1,
   /** Startzeitpunkt der Spielwelt (UTC, wird ohne Zeitzone angezeigt): 1. März 2027, 07:30 Uhr */

@@ -104,11 +104,13 @@ Jede App = **Kernmodul** (`apps/<id>/core.ts`, `CoreModule`) + **UI-Modul** (`ap
 - Bot-Gedächtnis: Beziehung zum Spieler (−100…100), kennt Spieler, letzter Kontakt/Geldfluss, zuletzt Erlebtes.
 - Bot-Verhalten (`core/world/bots.ts`): Poisson-verteilte Aktivierungen pro Tick (Tageskurve), Budget `BOTS.maxActionsPerTick`, Bot-Auswahl nach Aktivität (Kontakte bevorzugt), Wachzeiten. Der Bot wählt gewichtet aus allen `botActions` oder „nichts tun“. Gewichte hängen von Persönlichkeit und Reglern ab.
 - Aktionen Etappe 1: `weltereignis` (welt), `kontaktMail` und `geschenkMail` (postfach), `ueberweisung` (kronbank).
+- Funkel (Etappe 2) bringt einen eigenen Bot-Takt im `onTick` des Moduls mit (eigenes Budget `FUNKEL.bots.maxActionsPerTick`), damit das Verhalten aus Etappe 1 unverändert bleibt.
 
 ## 8. Inhalte
 
 - Text-Generator (`core/content/textgen.ts`): `[symbol]` und `{variable}`, Varianten mit `tags`/`not`/`w`, Wiederholungsschutz über `state.textMemory`, unbefüllte Variablen werfen einen Fehler.
-- Bild-Manifest: `public/assets/images/manifest.json` + Ordner je Kategorie. Fehlt eine Datei, erzeugt `core/content/images.ts` einen Platzhalter (Verlauf + Symbol) aus der Bild-ID.
+- Bild-Manifest: `public/assets/images/manifest.json` + Ordner je Kategorie. Fehlt eine Datei, erzeugt `core/content/images.ts` einen Platzhalter (Verlauf + Symbol) aus der Bild-ID. Bot-Bilder für Funkel: Kategorie `beitrag`, IDs `beitrag/<motiv>-<n>` mit Tags (Anleitung in `docs/BILDER.md`).
+- Eigene Bilder des Spielers liegen nicht im Spielstand, sondern im Bildspeicher (`core/persistence/imageStore.ts`, Schlüssel `save:bild:<id>`); im Spielstand stehen nur Maße und ein kleines Vorschaubild. Der Export hängt die Bilder hinter `#SSIM-BILDER#` an die `.ssim`-Datei an.
 
 ## 9. Einstellungen
 
@@ -118,6 +120,7 @@ Jede App = **Kernmodul** (`apps/<id>/core.ts`, `CoreModule`) + **UI-Modul** (`ap
 
 - `ui/host.ts` (`GameHost`): lädt/legt das Spiel an, treibt die Schleife (`TimeDriver`, höchstens `GAME.maxTicksPerFrame` Ticks je Frame), Autosave, Nachholen in Blöcken (`CATCH_UP_CHUNK_TICKS`, mit Fortschrittsanzeige und Zusammenfassung), Export/Import, Zurücksetzen.
 - `ui/hooks.ts`: `useGame()` liefert Zustand + Simulation. Änderungen werden höchstens einmal pro Frame gemeldet; Apps im Hintergrund zeichnen nicht neu (`ActiveContext`).
+- `ui/components/MeasuredList.tsx`: virtualisierte Liste mit unterschiedlich hohen, gemessenen Zeilen (Funkel-Feed).
 - `ui/nav.ts`: Navigation als kleiner Store. Jede geöffnete App behält ihren Screen-Stapel (App-Wechsler, Zurück, Home). Deep-Links `{app, route, params}` öffnen einen Screen direkt (Benachrichtigungen, Buchung → Mail).
 - Shell (`ui/shell/`): Statusleiste, Homescreen (Seiten, Dock, Widgets, Badges), Banner und Benachrichtigungszentrum, App-Fenster mit Animation, Wechsler, Navigationsleiste mit Wischgeste.
 - Bausteine (`ui/components/`): Header, Zeilen, Regler, Sheet, Dialog, Textfeld, `VirtualList` (zeichnet nur sichtbare Zeilen; Umsätze und Mails).
@@ -129,11 +132,32 @@ Jede App = **Kernmodul** (`apps/<id>/core.ts`, `CoreModule`) + **UI-Modul** (`ap
 - **Kronbank**: Übersicht, Umsätze (Suche, Filter nach Zeitraum, Richtung, Kategorie, Betrag; nach Tagen gruppiert), Detail mit Quelle, Überweisung an Kontakte (mit Prüfschritt, optional als Dauerauftrag), Sparfächer, Bargeld, Abos/Daueraufträge. Der Bankname ist eine Einstellung (`settings.bankName`).
 - **Postfach**: Ordner Eingang/Gesendet/Papierkorb (nach `LIMITS.mailTrashDays` endgültig gelöscht), Antworten (Vorschläge passend zum Ton der Mail oder frei), Aktionsmails. Aktionen laufen über `ctx.runEffect` und wirken genau einmal (`actionDone`); doppelte Gutschriften verhindert zusätzlich die Ledger-Quelle.
 
-## 12. Leistung
+## 12. Funkel (Etappe 2)
 
-Gemessen mit `npm run perf` (Node, Entwicklungsrechner): neues Spiel ≈ 15 ms, 2 Tage nachholen ≈ 12 ms, ein Spieljahr ≈ 0,6 s, Spielstand nach einem Jahr ≈ 0,9 MB (Weltereignisse und Mails sind begrenzt, Buchungen werden archiviert). Das JS-Paket ist ≈ 185 kB (≈ 65 kB gzip).
+Modul `apps/funkel/` – Kern in mehreren Dateien, UI in `apps/funkel/ui/`, alle Werte in `config/funkel.ts`, Texte in `content/de/funkel*.ts`.
 
-## 13. Build und Verteilung
+| Datei | Inhalt |
+|---|---|
+| `types.ts` | Datenmodell (`state.modules.funkel`): Konten, Folge-Graph, Anfragen, Blockieren/Stumm, Beiträge, Kommentare (Baum mit Tiefenlimit), Aktivitäten, Trends, Anzeigen, Spendenaufrufe, eigene Bilder, Archiv, Meilensteine, Pro-Abo |
+| `accounts.ts` | Konten, Handles (eindeutig gegen Bots/Firmen), Folgen, Sichtbarkeit (privat, blockiert, stumm), Indizes |
+| `posts.ts` | Beiträge, Kommentare, Likes, Bearbeiten/Löschen, Hashtags/Erwähnungen, Handynummer-Erkennung (Weltereignis „Nummer öffentlich“ genau einmal) |
+| `feed.ts` | „Für dich“ (Interesse, Beziehung, Aktualität, Bekanntheit, Trends, Anzeigen), „Folge ich“, Suche, Hashtags |
+| `bots.ts` | Bot-Beiträge, Reaktionsarten (Fan, Kritiker, still, neugierig), Antworten unter Bots, Reaktionen auf Spielerbeiträge, Wiederholungsschutz, Budget je Tick |
+| `trends.ts` | Trends aus Weltereignissen, Archivierung alter Beiträge (Monatssummen) und Kürzung alter Kommentare |
+| `fame.ts` | Reichweite (`reach` im Modul → Reichweiten-Dienst), Wachstum/Abbau der Bekanntheit, Meilensteine (Mail + Weltereignis + Glückwünsche, je einmal) |
+| `money.ts` | Anzeigen (`createAd`, allgemeines Format für Etappe 7), Funkel Pro (Abo-System, Betreiberkonto `x:funkel`), Spendenaufrufe (jede Spende ist eine Ledger-Buchung mit Quelle `spende`) |
+| `activity.ts` | Aktivitäten der Spielerkonten → Benachrichtigungen (gruppiert über `group`, Art über `kind`, abschaltbar als `funkel:<art>`), Zusammenfassung seit dem letzten Besuch |
+| `motifs.ts` | `MotifProvider`: Motiv-Stichwörter heute manuell, ab Etappe 9 Bilderkennung über dieselbe Schnittstelle |
+
+- **Embeds**: `{app, type, id}`; jede App kann über `AppUi.embed` eine Vorschaukarte liefern (z. B. in Mails).
+- **Benachrichtigungen**: `ctx.notify` kennt `kind` (Art) und `group` (Gruppierung, Zähler `count`). Gruppen-Updates melden `update: true` und lösen keinen zweiten Ton/Banner aus.
+- **Leistung**: Feed-Listen sind virtualisiert (`ui/components/MeasuredList.tsx`, misst echte Höhen), höchstens `FUNKEL.maxPosts` aktive Beiträge, ältere werden archiviert; Bildgrößen und Gesamtspeicher eigener Bilder sind begrenzt.
+
+## 13. Leistung
+
+Gemessen mit `npm run perf` (Node, Entwicklungsrechner, mit Funkel): neues Spiel ≈ 60 ms, 2 Tage nachholen ≈ 50 ms, ein Spieljahr ≈ 6 s, Spielstand nach einem Jahr ≈ 3,5 MB (Beiträge, Kommentare, Weltereignisse und Mails sind begrenzt, Buchungen werden archiviert). Feed, Profil und Suche mit 5.000 Beiträgen brauchen jeweils deutlich unter 250 ms (`tests/funkel-notify.test.ts`). Das JS-Paket ist ≈ 360 kB (≈ 123 kB gzip).
+
+## 14. Build und Verteilung
 
 - `npm run build` (Typprüfung + Vite) → `dist/`; `npx cap sync android` kopiert es in das Android-Projekt.
 - GitHub Actions (`.github/workflows/android.yml`): bei jedem Push Tests, Build und `assembleDebug`. Die APK ist mit dem eingecheckten Debug-Schlüssel (`android/app/debug.keystore`) signiert, damit Updates sich über ältere Versionen installieren lassen. Sie liegt als Artefakt am Lauf und für `main` zusätzlich im Release „neueste-apk“.
