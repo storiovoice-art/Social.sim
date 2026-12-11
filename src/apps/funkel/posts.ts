@@ -25,6 +25,16 @@ export function postIndex(d: FunkelData): Map<string, Post> {
   return map;
 }
 
+/** Index nach eigenem Einfügen/Löschen nachführen (statt neu aufzubauen) */
+function indexUpdate(d: FunkelData, add: Post | null, remove: string | null): void {
+  const c = indexCache.get(d.posts);
+  if (!c) return;
+  if (add) c.map.set(add.id, add);
+  if (remove) c.map.delete(remove);
+  c.len = d.posts.length;
+  c.first = d.posts[0]?.id;
+}
+
 export function postById(d: FunkelData, id: string | undefined): Post | undefined {
   return id ? postIndex(d).get(id) : undefined;
 }
@@ -117,7 +127,9 @@ export function createPost(ctx: Ctx, d: FunkelData, input: NewPost, opts: { sile
   // chronologisch einsortieren (Startinhalte haben Zeiten in der Vergangenheit)
   let i = d.posts.length;
   while (i > 0 && d.posts[i - 1].time > post.time) i--;
+  const fresh = indexCache.get(d.posts)?.len === d.posts.length;
   d.posts.splice(i, 0, post);
+  if (fresh) indexUpdate(d, post, null);
   for (const t of post.tags) {
     const tr = d.trends.find((x) => x.tag === t && x.end > ctx.now);
     if (tr) tr.posts++;
@@ -234,7 +246,9 @@ export function deleteComment(d: FunkelData, postId: string, id: string): boolea
 export function deletePost(d: FunkelData, id: string): Post | null {
   const i = d.posts.findIndex((p) => p.id === id);
   if (i < 0) return null;
+  const fresh = indexCache.get(d.posts)?.len === d.posts.length;
   const [post] = d.posts.splice(i, 1);
+  if (fresh) indexUpdate(d, null, post.id);
   delete d.comments[id];
   const ref = postById(d, post.ref);
   if (ref && (post.kind === 'weiterposten' || post.kind === 'zitat')) ref.reposts = Math.max(0, ref.reposts - 1);

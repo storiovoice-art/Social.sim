@@ -71,6 +71,8 @@ export const FUNKEL = {
     commentsPerBotPost: 1.2,
     /** Chance, dass auf einen Kommentar eine Antwort folgt (Bot-Gespräche) */
     replyChance: 0.32,
+    /** Höchstzahl Bot-Kommentare unter einem Bot-Beitrag */
+    maxBotCommentsPerPost: 10,
     /** Reaktionszeiten nach einem Beitrag (Spielminuten) */
     reactMin: 4,
     reactMax: 16 * 60,
@@ -182,7 +184,11 @@ export const FUNKEL = {
   /** Bot-Beiträge älter als so viele Spieltage werden archiviert (zu Monatssummen) */
   archiveAfterDays: 60,
   /** Obergrenze aktiver Beiträge im Spielstand (älteste Bot-Beiträge zuerst archiviert) */
-  maxPosts: 8_000,
+  maxPosts: 5_000,
+  /** Kommentare alter Bot-Beiträge werden gekürzt (nach Tagen oder wenn es insgesamt zu viele sind) */
+  commentKeepDays: 14,
+  maxComments: 7_000,
+  commentsKeptWhenOld: 2,
   /** Aktivitäten je Spielerkonto */
   maxActivity: 600,
   /** Spielerkonten: Vorschau-Zusammenfassung „Neu seit deinem letzten Besuch“ ab so vielen Spielminuten Abwesenheit */

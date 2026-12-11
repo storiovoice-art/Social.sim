@@ -85,6 +85,8 @@ export function MeasuredList<T>({ items, keyOf, estimate, render, header, footer
   }, []);
 
   const onSize = (id: string, h: number) => {
+    // Unsichtbare Zeilen (z. B. in einem ausgeblendeten Tab) messen 0 – dann bei der Schätzung bleiben
+    if (h <= 0) return;
     const old = heights.current.get(id);
     if (old === h) return;
     heights.current.set(id, h);

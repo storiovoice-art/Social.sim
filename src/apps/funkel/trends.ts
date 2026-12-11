@@ -87,7 +87,7 @@ export function trendOn(ctx: Ctx, e: BusEvent): void {
       const c = ctx.company(ev.actors[0]);
       if (c) tag = hashtagify(c.name.split(' ')[0]) + topic.tag;
     }
-    addTrend(ctx, d, { tag, label: topic.label, topics: [...topic.topics], mood: topic.mood, event: ev.id });
+    addTrend(ctx, d, { tag, label: topic.label, topics: [...topic.topics], mood: topic.mood, kind: topic.kind, event: ev.id });
     return;
   }
   // Weltereignisse aus Etappe 1: gelegentlich ein Trend
@@ -105,7 +105,27 @@ export function trendOn(ctx: Ctx, e: BusEvent): void {
     tag = hashtagify(INTEREST_LABELS[interest] ?? interest) + (ev.type === 'veranstaltung' ? 'treff' : '');
     label = INTEREST_LABELS[interest] ?? interest;
   } else return;
-  addTrend(ctx, d, { tag, label, topics: interest ? [interest] : [], mood: (ev.tags as string[]).includes('kritisch') ? 'negativ' : 'positiv', event: ev.id });
+  addTrend(ctx, d, { tag, label, topics: interest ? [interest] : [], mood: (ev.tags as string[]).includes('kritisch') ? 'negativ' : 'positiv', kind: 'welt', event: ev.id });
+}
+
+/**
+ * Kommentare alter Bot-Beiträge kürzen: Es bleiben die ersten Kommentare
+ * (ohne Antworten); der Zähler am Beitrag bleibt. Stränge mit Beteiligung
+ * eines Spielerkontos und Spielerbeiträge bleiben vollständig.
+ */
+function trimComments(ctx: Ctx, d: FunkelData, keepRefs: Set<string>): void {
+  const cutoff = ctx.now - FUNKEL.commentKeepDays * 1440;
+  let total = 0;
+  for (const k in d.comments) total += d.comments[k].length;
+  for (const p of d.posts) {
+    if (p.time >= cutoff && total <= FUNKEL.maxComments) break;
+    const list = d.comments[p.id];
+    if (!list || list.length <= FUNKEL.commentsKeptWhenOld || isPlayerAccount(d, p.author) || keepRefs.has(p.id)) continue;
+    if (list.some((c) => isPlayerAccount(d, c.author))) continue;
+    const kept = list.filter((c) => !c.parent && !c.deleted).slice(0, FUNKEL.commentsKeptWhenOld);
+    total -= list.length - kept.length;
+    d.comments[p.id] = kept;
+  }
 }
 
 /**
@@ -126,7 +146,7 @@ export function archivePosts(ctx: Ctx): void {
   for (const p of d.posts) {
     const old = p.time < limit;
     if ((old || over > 0) && removable(p)) {
-      if (!old) over--;
+      over--;
       const month = monthKey(p.time);
       let e = d.archive.find((x) => x.month === month && x.account === p.author);
       if (!e) d.archive.push((e = { month, account: p.author, posts: 0, likes: 0, comments: 0 }));
@@ -139,6 +159,7 @@ export function archivePosts(ctx: Ctx): void {
     keep.push(p);
   }
   if (keep.length !== d.posts.length) d.posts = keep;
+  trimComments(ctx, d, keepRefs);
   // Spieler-Aktivitäten älter als ein Jahr fallen weg
   const actLimit = ctx.now - 365 * 1440;
   if (d.activity.length && d.activity[0].time < actLimit) d.activity = d.activity.filter((a) => a.time >= actLimit);

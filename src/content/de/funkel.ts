@@ -1,6 +1,7 @@
 /**
  * Funkel – Texte und Vorlagen (Block 3 ergänzt die Inhalte).
  */
+import { funkelBotGrammar } from './funkelBots';
 import type { Grammar } from '../../core/content/textgen';
 
 /** Stimmungswörter (klein) und Zeichen für die einfache Stimmungserkennung */
@@ -73,4 +74,4 @@ export const trendGrammar: Grammar = {
   'trend.promistreit': ['{bot.name} liefert sich einen öffentlichen Schlagabtausch mit einem Kollegen.', 'Zoff: {bot.name} teilt öffentlich aus.'],
 };
 
-export const funkelGrammar: Grammar = { ...trendGrammar };
+export const funkelGrammar: Grammar = { ...trendGrammar, ...funkelBotGrammar };

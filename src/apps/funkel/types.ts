@@ -130,6 +130,8 @@ export interface Trend {
   /** Interessen/Motive, die der Trend berührt */
   topics: string[];
   mood: Mood;
+  /** Art des Ereignisses (sport, wetter, feiertag, skandal, produkt, promi, welt) */
+  kind?: string;
   start: GameTime;
   end: GameTime;
   /** Weltereignis, aus dem der Trend entstand */

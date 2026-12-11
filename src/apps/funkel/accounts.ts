@@ -35,10 +35,17 @@ export function handleTaken(d: FunkelData, handle: string, selfId?: string): boo
   return false;
 }
 
+const handleIndex = new WeakMap<FunkelData['accounts'], Map<string, FAccount>>();
+
 export function accountByHandle(d: FunkelData, handle: string): FAccount | undefined {
   const h = handle.toLowerCase().replace(/^@/, '');
-  for (const a of Object.values(d.accounts)) if (a.handle === h) return a;
-  return undefined;
+  let idx = handleIndex.get(d.accounts);
+  const hit = idx?.get(h);
+  if (hit && hit.handle === h && d.accounts[hit.id] === hit) return hit;
+  // Neu aufbauen (neues Konto, geänderter Handle) und erneut suchen
+  idx = new Map(Object.values(d.accounts).map((a) => [a.handle, a]));
+  handleIndex.set(d.accounts, idx);
+  return idx.get(h);
 }
 
 export function playerAccounts(d: FunkelData): FAccount[] {
@@ -144,10 +151,34 @@ export function follows(d: FunkelData, from: string, to: string): boolean {
   return d.following[from]?.includes(to) ?? false;
 }
 
+// Rückwärtsindex (wer folgt wem) – wird bei Änderungen über die Funktionen hier verworfen
+const reverse = new WeakMap<FunkelData['following'], { total: number; map: Map<string, string[]> }>();
+
+function followTotal(f: FunkelData['following']): number {
+  let n = 0;
+  for (const k in f) n += f[k].length;
+  return n;
+}
+
+/** Nach Änderungen am Folgen-Graphen aufrufen */
+export function followChanged(d: FunkelData): void {
+  reverse.delete(d.following);
+}
+
 export function followersOf(d: FunkelData, id: string): string[] {
-  const out: string[] = [];
-  for (const [from, list] of Object.entries(d.following)) if (list.includes(id)) out.push(from);
-  return out;
+  const total = followTotal(d.following);
+  let c = reverse.get(d.following);
+  if (!c || c.total !== total) {
+    const map = new Map<string, string[]>();
+    for (const from in d.following) for (const to of d.following[from]) {
+      const l = map.get(to);
+      if (l) l.push(from);
+      else map.set(to, [from]);
+    }
+    c = { total, map };
+    reverse.set(d.following, c);
+  }
+  return c.map.get(id) ?? [];
 }
 
 /** Followerzahl = echte Follower in der Welt + Publikum */
@@ -190,12 +221,14 @@ export function followRaw(d: FunkelData, from: string, to: string, now: number):
     return 'angefragt';
   }
   (d.following[from] ??= []).push(to);
+  followChanged(d);
   return 'folgt';
 }
 
 export function unfollowRaw(d: FunkelData, from: string, to: string): void {
   const list = d.following[from];
   if (list) d.following[from] = list.filter((x) => x !== to);
+  followChanged(d);
   d.requests = d.requests.filter((r) => !(r.from === from && r.to === to));
 }
 
@@ -204,6 +237,7 @@ export function acceptRequestRaw(d: FunkelData, from: string, to: string): boole
   if (i < 0) return false;
   d.requests.splice(i, 1);
   if (!follows(d, from, to)) (d.following[from] ??= []).push(to);
+  followChanged(d);
   return true;
 }
 

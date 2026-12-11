@@ -121,6 +121,7 @@ export function PostScreen({ route }: ScreenProps) {
           {tree.length === 0 && <div class="fk-comments-empty">Noch keine Kommentare. Schreib den ersten!</div>}
           {tree.slice(0, shown).map(renderNode)}
           {tree.length > shown && <button class="fk-more-btn" onClick={() => setShown((s) => s + 60)}>Weitere Kommentare laden</button>}
+          {post.comments > comments.filter((c) => !c.deleted).length && <p class="fk-hint">Ältere Kommentare sind archiviert.</p>}
         </div>
       </div>
       {me?.verified ? (

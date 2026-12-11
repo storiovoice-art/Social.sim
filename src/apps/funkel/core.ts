@@ -27,8 +27,8 @@ import {
 } from './accounts';
 import { addActivity } from './activity';
 import { postCommands, postJobs } from './posts';
-import { botTick, botJobs, botOnDay, seedPosts } from './bots';
-import { fameOnDay, playerReach, reachFor } from './fame';
+import { botOn, botTick, botJobs, botOnDay, seedPosts } from './bots';
+import { checkMilestones, fameOnDay, playerReach, reachFor } from './fame';
 import { moneyCommands, moneyJobs, moneyOnDay, moneyOn, moneyTick, proActive } from './money';
 import { archivePosts, trendOn, trendTick } from './trends';
 import type { FAccount, FunkelData } from './types';
@@ -183,6 +183,11 @@ export const funkelModule: CoreModule<FunkelData> = {
 
   on: {
     'welt.ereignis': (ctx, e) => trendOn(ctx, e),
+    ...botOn,
+    /** Neue Follower → Meilensteine prüfen */
+    'funkel.aktivitaet': (ctx, e) => {
+      if (e.payload.type === 'follower') checkMilestones(ctx, fd(ctx), e.payload.account);
+    },
     ...moneyOn,
   },
 

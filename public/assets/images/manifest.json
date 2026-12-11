@@ -1,10 +1,10 @@
 {
-  "version": 1,
+  "version": 2,
   "hinweis": "Echte Bilder in den Kategorie-Ordner legen und bei 'file' den Pfad relativ zu assets/images eintragen. Ohne Datei erzeugt das Spiel einen Platzhalter aus der ID. 'hue' (0-360) steuert nur die Farbe des Platzhalters.",
   "categories": {
     "hintergrund": "Homescreen-Hintergründe (Hochformat, ca. 1080×2160)",
     "firma": "Firmenlogos (quadratisch, ca. 256×256). IDs: firma/<Firmen-ID>",
-    "beitrag": "Bilder für Beiträge in Funkel (ab Etappe 2)",
+    "beitrag": "Bilder für Bot-Beiträge in Funkel (quadratisch, ca. 1080×1080). IDs: beitrag/<motiv>-<nummer>; der erste Tag ist das Motiv",
     "ereignis": "Bilder zu Weltereignissen (ab Etappe 2)"
   },
   "images": [
@@ -49,39 +49,1032 @@
       "hue": 238
     },
     {
-      "id": "beitrag/kaffee",
-      "category": "beitrag",
-      "tags": [
-        "kaffee",
-        "alltag"
-      ],
-      "file": null
-    },
-    {
-      "id": "beitrag/wanderweg",
-      "category": "beitrag",
-      "tags": [
-        "wandern",
-        "natur"
-      ],
-      "file": null
-    },
-    {
-      "id": "beitrag/konzert",
-      "category": "beitrag",
-      "tags": [
-        "musik",
-        "abend"
-      ],
-      "file": null
-    },
-    {
       "id": "ereignis/fest",
       "category": "ereignis",
       "tags": [
         "veranstaltung"
       ],
       "file": null
+    },
+    {
+      "id": "beitrag/natur-1",
+      "category": "beitrag",
+      "tags": [
+        "natur",
+        "wald"
+      ],
+      "file": null,
+      "hue": 129
+    },
+    {
+      "id": "beitrag/natur-2",
+      "category": "beitrag",
+      "tags": [
+        "natur",
+        "see"
+      ],
+      "file": null,
+      "hue": 138
+    },
+    {
+      "id": "beitrag/natur-3",
+      "category": "beitrag",
+      "tags": [
+        "natur",
+        "park"
+      ],
+      "file": null,
+      "hue": 147
+    },
+    {
+      "id": "beitrag/natur-4",
+      "category": "beitrag",
+      "tags": [
+        "natur",
+        "berge"
+      ],
+      "file": null,
+      "hue": 156
+    },
+    {
+      "id": "beitrag/natur-5",
+      "category": "beitrag",
+      "tags": [
+        "natur",
+        "blumen"
+      ],
+      "file": null,
+      "hue": 165
+    },
+    {
+      "id": "beitrag/natur-6",
+      "category": "beitrag",
+      "tags": [
+        "natur",
+        "himmel"
+      ],
+      "file": null,
+      "hue": 174
+    },
+    {
+      "id": "beitrag/essen-1",
+      "category": "beitrag",
+      "tags": [
+        "essen",
+        "kochen"
+      ],
+      "file": null,
+      "hue": 37
+    },
+    {
+      "id": "beitrag/essen-2",
+      "category": "beitrag",
+      "tags": [
+        "essen",
+        "pasta"
+      ],
+      "file": null,
+      "hue": 46
+    },
+    {
+      "id": "beitrag/essen-3",
+      "category": "beitrag",
+      "tags": [
+        "essen",
+        "kuchen"
+      ],
+      "file": null,
+      "hue": 55
+    },
+    {
+      "id": "beitrag/essen-4",
+      "category": "beitrag",
+      "tags": [
+        "essen",
+        "fruehstueck"
+      ],
+      "file": null,
+      "hue": 64
+    },
+    {
+      "id": "beitrag/essen-5",
+      "category": "beitrag",
+      "tags": [
+        "essen",
+        "kaffee"
+      ],
+      "file": null,
+      "hue": 73
+    },
+    {
+      "id": "beitrag/essen-6",
+      "category": "beitrag",
+      "tags": [
+        "essen",
+        "markt"
+      ],
+      "file": null,
+      "hue": 82
+    },
+    {
+      "id": "beitrag/reisen-1",
+      "category": "beitrag",
+      "tags": [
+        "reisen",
+        "strand"
+      ],
+      "file": null,
+      "hue": 209
+    },
+    {
+      "id": "beitrag/reisen-2",
+      "category": "beitrag",
+      "tags": [
+        "reisen",
+        "koffer"
+      ],
+      "file": null,
+      "hue": 218
+    },
+    {
+      "id": "beitrag/reisen-3",
+      "category": "beitrag",
+      "tags": [
+        "reisen",
+        "zug"
+      ],
+      "file": null,
+      "hue": 227
+    },
+    {
+      "id": "beitrag/reisen-4",
+      "category": "beitrag",
+      "tags": [
+        "reisen",
+        "aussicht"
+      ],
+      "file": null,
+      "hue": 236
+    },
+    {
+      "id": "beitrag/reisen-5",
+      "category": "beitrag",
+      "tags": [
+        "reisen",
+        "altstadt"
+      ],
+      "file": null,
+      "hue": 245
+    },
+    {
+      "id": "beitrag/reisen-6",
+      "category": "beitrag",
+      "tags": [
+        "reisen",
+        "meer"
+      ],
+      "file": null,
+      "hue": 254
+    },
+    {
+      "id": "beitrag/sport-1",
+      "category": "beitrag",
+      "tags": [
+        "sport",
+        "laufen"
+      ],
+      "file": null,
+      "hue": 17
+    },
+    {
+      "id": "beitrag/sport-2",
+      "category": "beitrag",
+      "tags": [
+        "sport",
+        "fussball"
+      ],
+      "file": null,
+      "hue": 26
+    },
+    {
+      "id": "beitrag/sport-3",
+      "category": "beitrag",
+      "tags": [
+        "sport",
+        "fitness"
+      ],
+      "file": null,
+      "hue": 35
+    },
+    {
+      "id": "beitrag/sport-4",
+      "category": "beitrag",
+      "tags": [
+        "sport",
+        "rad"
+      ],
+      "file": null,
+      "hue": 44
+    },
+    {
+      "id": "beitrag/sport-5",
+      "category": "beitrag",
+      "tags": [
+        "sport",
+        "schwimmen"
+      ],
+      "file": null,
+      "hue": 53
+    },
+    {
+      "id": "beitrag/sport-6",
+      "category": "beitrag",
+      "tags": [
+        "sport",
+        "training"
+      ],
+      "file": null,
+      "hue": 62
+    },
+    {
+      "id": "beitrag/haustiere-1",
+      "category": "beitrag",
+      "tags": [
+        "haustiere",
+        "hund"
+      ],
+      "file": null,
+      "hue": 44
+    },
+    {
+      "id": "beitrag/haustiere-2",
+      "category": "beitrag",
+      "tags": [
+        "haustiere",
+        "katze"
+      ],
+      "file": null,
+      "hue": 53
+    },
+    {
+      "id": "beitrag/haustiere-3",
+      "category": "beitrag",
+      "tags": [
+        "haustiere",
+        "hund"
+      ],
+      "file": null,
+      "hue": 62
+    },
+    {
+      "id": "beitrag/haustiere-4",
+      "category": "beitrag",
+      "tags": [
+        "haustiere",
+        "katze"
+      ],
+      "file": null,
+      "hue": 71
+    },
+    {
+      "id": "beitrag/haustiere-5",
+      "category": "beitrag",
+      "tags": [
+        "haustiere",
+        "kaninchen"
+      ],
+      "file": null,
+      "hue": 80
+    },
+    {
+      "id": "beitrag/haustiere-6",
+      "category": "beitrag",
+      "tags": [
+        "haustiere",
+        "hund"
+      ],
+      "file": null,
+      "hue": 89
+    },
+    {
+      "id": "beitrag/gaming-1",
+      "category": "beitrag",
+      "tags": [
+        "gaming",
+        "konsole"
+      ],
+      "file": null,
+      "hue": 274
+    },
+    {
+      "id": "beitrag/gaming-2",
+      "category": "beitrag",
+      "tags": [
+        "gaming",
+        "setup"
+      ],
+      "file": null,
+      "hue": 283
+    },
+    {
+      "id": "beitrag/gaming-3",
+      "category": "beitrag",
+      "tags": [
+        "gaming",
+        "controller"
+      ],
+      "file": null,
+      "hue": 292
+    },
+    {
+      "id": "beitrag/gaming-4",
+      "category": "beitrag",
+      "tags": [
+        "gaming",
+        "retro"
+      ],
+      "file": null,
+      "hue": 301
+    },
+    {
+      "id": "beitrag/gaming-5",
+      "category": "beitrag",
+      "tags": [
+        "gaming",
+        "turnier"
+      ],
+      "file": null,
+      "hue": 310
+    },
+    {
+      "id": "beitrag/gaming-6",
+      "category": "beitrag",
+      "tags": [
+        "gaming",
+        "pc"
+      ],
+      "file": null,
+      "hue": 319
+    },
+    {
+      "id": "beitrag/mode-1",
+      "category": "beitrag",
+      "tags": [
+        "mode",
+        "outfit"
+      ],
+      "file": null,
+      "hue": 329
+    },
+    {
+      "id": "beitrag/mode-2",
+      "category": "beitrag",
+      "tags": [
+        "mode",
+        "jacke"
+      ],
+      "file": null,
+      "hue": 338
+    },
+    {
+      "id": "beitrag/mode-3",
+      "category": "beitrag",
+      "tags": [
+        "mode",
+        "schuhe"
+      ],
+      "file": null,
+      "hue": 347
+    },
+    {
+      "id": "beitrag/mode-4",
+      "category": "beitrag",
+      "tags": [
+        "mode",
+        "kleid"
+      ],
+      "file": null,
+      "hue": 356
+    },
+    {
+      "id": "beitrag/mode-5",
+      "category": "beitrag",
+      "tags": [
+        "mode",
+        "stil"
+      ],
+      "file": null,
+      "hue": 5
+    },
+    {
+      "id": "beitrag/mode-6",
+      "category": "beitrag",
+      "tags": [
+        "mode",
+        "accessoire"
+      ],
+      "file": null,
+      "hue": 14
+    },
+    {
+      "id": "beitrag/auto-1",
+      "category": "beitrag",
+      "tags": [
+        "auto",
+        "oldtimer"
+      ],
+      "file": null,
+      "hue": 224
+    },
+    {
+      "id": "beitrag/auto-2",
+      "category": "beitrag",
+      "tags": [
+        "auto",
+        "cabrio"
+      ],
+      "file": null,
+      "hue": 233
+    },
+    {
+      "id": "beitrag/auto-3",
+      "category": "beitrag",
+      "tags": [
+        "auto",
+        "sportwagen"
+      ],
+      "file": null,
+      "hue": 242
+    },
+    {
+      "id": "beitrag/auto-4",
+      "category": "beitrag",
+      "tags": [
+        "auto",
+        "werkstatt"
+      ],
+      "file": null,
+      "hue": 251
+    },
+    {
+      "id": "beitrag/auto-5",
+      "category": "beitrag",
+      "tags": [
+        "auto",
+        "ausfahrt"
+      ],
+      "file": null,
+      "hue": 260
+    },
+    {
+      "id": "beitrag/auto-6",
+      "category": "beitrag",
+      "tags": [
+        "auto",
+        "kombi"
+      ],
+      "file": null,
+      "hue": 269
+    },
+    {
+      "id": "beitrag/kunst-1",
+      "category": "beitrag",
+      "tags": [
+        "kunst",
+        "malerei"
+      ],
+      "file": null,
+      "hue": 299
+    },
+    {
+      "id": "beitrag/kunst-2",
+      "category": "beitrag",
+      "tags": [
+        "kunst",
+        "galerie"
+      ],
+      "file": null,
+      "hue": 308
+    },
+    {
+      "id": "beitrag/kunst-3",
+      "category": "beitrag",
+      "tags": [
+        "kunst",
+        "skizze"
+      ],
+      "file": null,
+      "hue": 317
+    },
+    {
+      "id": "beitrag/kunst-4",
+      "category": "beitrag",
+      "tags": [
+        "kunst",
+        "skulptur"
+      ],
+      "file": null,
+      "hue": 326
+    },
+    {
+      "id": "beitrag/kunst-5",
+      "category": "beitrag",
+      "tags": [
+        "kunst",
+        "graffiti"
+      ],
+      "file": null,
+      "hue": 335
+    },
+    {
+      "id": "beitrag/kunst-6",
+      "category": "beitrag",
+      "tags": [
+        "kunst",
+        "foto"
+      ],
+      "file": null,
+      "hue": 344
+    },
+    {
+      "id": "beitrag/alltag-1",
+      "category": "beitrag",
+      "tags": [
+        "alltag",
+        "kaffee"
+      ],
+      "file": null,
+      "hue": 49
+    },
+    {
+      "id": "beitrag/alltag-2",
+      "category": "beitrag",
+      "tags": [
+        "alltag",
+        "wohnung"
+      ],
+      "file": null,
+      "hue": 58
+    },
+    {
+      "id": "beitrag/alltag-3",
+      "category": "beitrag",
+      "tags": [
+        "alltag",
+        "einkauf"
+      ],
+      "file": null,
+      "hue": 67
+    },
+    {
+      "id": "beitrag/alltag-4",
+      "category": "beitrag",
+      "tags": [
+        "alltag",
+        "balkon"
+      ],
+      "file": null,
+      "hue": 76
+    },
+    {
+      "id": "beitrag/alltag-5",
+      "category": "beitrag",
+      "tags": [
+        "alltag",
+        "morgen"
+      ],
+      "file": null,
+      "hue": 85
+    },
+    {
+      "id": "beitrag/alltag-6",
+      "category": "beitrag",
+      "tags": [
+        "alltag",
+        "abend"
+      ],
+      "file": null,
+      "hue": 94
+    },
+    {
+      "id": "beitrag/arbeit-1",
+      "category": "beitrag",
+      "tags": [
+        "arbeit",
+        "buero"
+      ],
+      "file": null,
+      "hue": 234
+    },
+    {
+      "id": "beitrag/arbeit-2",
+      "category": "beitrag",
+      "tags": [
+        "arbeit",
+        "laptop"
+      ],
+      "file": null,
+      "hue": 243
+    },
+    {
+      "id": "beitrag/arbeit-3",
+      "category": "beitrag",
+      "tags": [
+        "arbeit",
+        "werkbank"
+      ],
+      "file": null,
+      "hue": 252
+    },
+    {
+      "id": "beitrag/arbeit-4",
+      "category": "beitrag",
+      "tags": [
+        "arbeit",
+        "team"
+      ],
+      "file": null,
+      "hue": 261
+    },
+    {
+      "id": "beitrag/arbeit-5",
+      "category": "beitrag",
+      "tags": [
+        "arbeit",
+        "schreibtisch"
+      ],
+      "file": null,
+      "hue": 270
+    },
+    {
+      "id": "beitrag/arbeit-6",
+      "category": "beitrag",
+      "tags": [
+        "arbeit",
+        "kaffee"
+      ],
+      "file": null,
+      "hue": 279
+    },
+    {
+      "id": "beitrag/stadt-1",
+      "category": "beitrag",
+      "tags": [
+        "stadt",
+        "nacht"
+      ],
+      "file": null,
+      "hue": 259
+    },
+    {
+      "id": "beitrag/stadt-2",
+      "category": "beitrag",
+      "tags": [
+        "stadt",
+        "altstadt"
+      ],
+      "file": null,
+      "hue": 268
+    },
+    {
+      "id": "beitrag/stadt-3",
+      "category": "beitrag",
+      "tags": [
+        "stadt",
+        "bruecke"
+      ],
+      "file": null,
+      "hue": 277
+    },
+    {
+      "id": "beitrag/stadt-4",
+      "category": "beitrag",
+      "tags": [
+        "stadt",
+        "strasse"
+      ],
+      "file": null,
+      "hue": 286
+    },
+    {
+      "id": "beitrag/stadt-5",
+      "category": "beitrag",
+      "tags": [
+        "stadt",
+        "cafe"
+      ],
+      "file": null,
+      "hue": 295
+    },
+    {
+      "id": "beitrag/stadt-6",
+      "category": "beitrag",
+      "tags": [
+        "stadt",
+        "hafen"
+      ],
+      "file": null,
+      "hue": 304
+    },
+    {
+      "id": "beitrag/musik-1",
+      "category": "beitrag",
+      "tags": [
+        "musik",
+        "konzert"
+      ],
+      "file": null,
+      "hue": 309
+    },
+    {
+      "id": "beitrag/musik-2",
+      "category": "beitrag",
+      "tags": [
+        "musik",
+        "gitarre"
+      ],
+      "file": null,
+      "hue": 318
+    },
+    {
+      "id": "beitrag/musik-3",
+      "category": "beitrag",
+      "tags": [
+        "musik",
+        "platte"
+      ],
+      "file": null,
+      "hue": 327
+    },
+    {
+      "id": "beitrag/musik-4",
+      "category": "beitrag",
+      "tags": [
+        "musik",
+        "kopfhoerer"
+      ],
+      "file": null,
+      "hue": 336
+    },
+    {
+      "id": "beitrag/musik-5",
+      "category": "beitrag",
+      "tags": [
+        "musik",
+        "buehne"
+      ],
+      "file": null,
+      "hue": 345
+    },
+    {
+      "id": "beitrag/musik-6",
+      "category": "beitrag",
+      "tags": [
+        "musik",
+        "probe"
+      ],
+      "file": null,
+      "hue": 354
+    },
+    {
+      "id": "beitrag/technik-1",
+      "category": "beitrag",
+      "tags": [
+        "technik",
+        "handy"
+      ],
+      "file": null,
+      "hue": 194
+    },
+    {
+      "id": "beitrag/technik-2",
+      "category": "beitrag",
+      "tags": [
+        "technik",
+        "basteln"
+      ],
+      "file": null,
+      "hue": 203
+    },
+    {
+      "id": "beitrag/technik-3",
+      "category": "beitrag",
+      "tags": [
+        "technik",
+        "kopfhoerer"
+      ],
+      "file": null,
+      "hue": 212
+    },
+    {
+      "id": "beitrag/technik-4",
+      "category": "beitrag",
+      "tags": [
+        "technik",
+        "computer"
+      ],
+      "file": null,
+      "hue": 221
+    },
+    {
+      "id": "beitrag/technik-5",
+      "category": "beitrag",
+      "tags": [
+        "technik",
+        "kamera"
+      ],
+      "file": null,
+      "hue": 230
+    },
+    {
+      "id": "beitrag/technik-6",
+      "category": "beitrag",
+      "tags": [
+        "technik",
+        "kabel"
+      ],
+      "file": null,
+      "hue": 239
+    },
+    {
+      "id": "beitrag/buecher-1",
+      "category": "beitrag",
+      "tags": [
+        "buecher",
+        "lesen"
+      ],
+      "file": null,
+      "hue": 27
+    },
+    {
+      "id": "beitrag/buecher-2",
+      "category": "beitrag",
+      "tags": [
+        "buecher",
+        "stapel"
+      ],
+      "file": null,
+      "hue": 36
+    },
+    {
+      "id": "beitrag/buecher-3",
+      "category": "beitrag",
+      "tags": [
+        "buecher",
+        "bibliothek"
+      ],
+      "file": null,
+      "hue": 45
+    },
+    {
+      "id": "beitrag/buecher-4",
+      "category": "beitrag",
+      "tags": [
+        "buecher",
+        "tee"
+      ],
+      "file": null,
+      "hue": 54
+    },
+    {
+      "id": "beitrag/buecher-5",
+      "category": "beitrag",
+      "tags": [
+        "buecher",
+        "leseecke"
+      ],
+      "file": null,
+      "hue": 63
+    },
+    {
+      "id": "beitrag/buecher-6",
+      "category": "beitrag",
+      "tags": [
+        "buecher",
+        "roman"
+      ],
+      "file": null,
+      "hue": 72
+    },
+    {
+      "id": "beitrag/feier-1",
+      "category": "beitrag",
+      "tags": [
+        "feier",
+        "party"
+      ],
+      "file": null,
+      "hue": 349
+    },
+    {
+      "id": "beitrag/feier-2",
+      "category": "beitrag",
+      "tags": [
+        "feier",
+        "geburtstag"
+      ],
+      "file": null,
+      "hue": 358
+    },
+    {
+      "id": "beitrag/feier-3",
+      "category": "beitrag",
+      "tags": [
+        "feier",
+        "torte"
+      ],
+      "file": null,
+      "hue": 7
+    },
+    {
+      "id": "beitrag/feier-4",
+      "category": "beitrag",
+      "tags": [
+        "feier",
+        "feuerwerk"
+      ],
+      "file": null,
+      "hue": 16
+    },
+    {
+      "id": "beitrag/feier-5",
+      "category": "beitrag",
+      "tags": [
+        "feier",
+        "tanz"
+      ],
+      "file": null,
+      "hue": 25
+    },
+    {
+      "id": "beitrag/feier-6",
+      "category": "beitrag",
+      "tags": [
+        "feier",
+        "freunde"
+      ],
+      "file": null,
+      "hue": 34
+    },
+    {
+      "id": "beitrag/selfie-1",
+      "category": "beitrag",
+      "tags": [
+        "selfie",
+        "laecheln"
+      ],
+      "file": null,
+      "hue": 4
+    },
+    {
+      "id": "beitrag/selfie-2",
+      "category": "beitrag",
+      "tags": [
+        "selfie",
+        "frisur"
+      ],
+      "file": null,
+      "hue": 13
+    },
+    {
+      "id": "beitrag/selfie-3",
+      "category": "beitrag",
+      "tags": [
+        "selfie",
+        "sonne"
+      ],
+      "file": null,
+      "hue": 22
+    },
+    {
+      "id": "beitrag/selfie-4",
+      "category": "beitrag",
+      "tags": [
+        "selfie",
+        "spiegel"
+      ],
+      "file": null,
+      "hue": 31
+    },
+    {
+      "id": "beitrag/selfie-5",
+      "category": "beitrag",
+      "tags": [
+        "selfie",
+        "brille"
+      ],
+      "file": null,
+      "hue": 40
+    },
+    {
+      "id": "beitrag/selfie-6",
+      "category": "beitrag",
+      "tags": [
+        "selfie",
+        "gruss"
+      ],
+      "file": null,
+      "hue": 49
     }
   ]
 }
